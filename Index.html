@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have A Nice Day</title>
+    <style>
+        /* --- CSS Styling --- */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        #effects-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px 30px;
+            /* Ad ke liye neeche extra space */
+            padding-bottom: 80px; 
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid #eee;
+            position: relative;
+            z-index: 1;
+        }
+
+        #morning-gif { max-width: 100%; height: auto; border-radius: 15px; margin-bottom: 20px; }
+        #greeting {
+            font-family: 'Pacifico', cursive; color: #2c3e50; font-size: 1.7em; margin: 0; margin-bottom: 25px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff4da6, 0 0 20px #ff4da6; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6; }
+        }
+
+        #sender-name { color: #e74c3c; font-family: 'Poppins', sans-serif; font-size: 0.8em; display: block; margin-top: 5px; }
+        .form-container { margin-top: 20px; border-top: 2px dashed #eee; padding-top: 25px; }
+        label { display: block; margin-bottom: 10px; color: #555; font-weight: 600; }
+        #name-input { width: calc(100% - 24px); padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1em; margin-bottom: 15px; }
+        
+        .button {
+            border: none; padding: 15px; border-radius: 12px; font-size: 1.1em; cursor: pointer;
+            transition: all 0.3s ease; width: 100%; font-weight: 700; color: white;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+
+        .whatsapp-button {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-button:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
+        
+        #link-container { margin-top: 20px; display: none; }
+        #generated-link { width: calc(100% - 22px); padding: 10px; border: 1px solid #ccc; background-color: #f9f9f9; border-radius: 8px; margin-bottom: 10px; }
+        .copy-button { background: linear-gradient(45deg, #20c997, #28a745); margin-top: 5px; }
+
+        /* --- AD BANNER STYLE --- */
+        #ad-banner {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 468px; /* Aapke ad ka max size */
+            z-index: 100;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="effects-canvas"></canvas>
+
+    <div class="container">
+        <img id="morning-gif" src="good-morning.gif" alt="Good Morning Animation">
+        <h1 id="greeting">Have A Nice Day</h1>
+        <div class="form-container">
+            <label for="name-input">Apna naam yahan likhein aur share karein:</label>
+            <input type="text" id="name-input" placeholder="Yahan apna naam likhein...">
+            <button class="button whatsapp-button" onclick="generateAndShare()">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w.org/2000/svg" width="28" height="28" fill="white"><path d="M16.2 4.6c-6.2 0-11.2 5-11.2 11.2 0 2.1.6 4.1 1.7 5.8L5 27.2l5.9-1.5c1.6.9 3.5 1.5 5.4 1.5 6.2 0 11.2-5 11.2-11.2S22.4 4.6 16.2 4.6zM22.3 19.3c-.3.8-.7 1.3-1.5 1.7-.8.4-1.8.5-2.6.3-.9-.2-2.1-.8-3.7-2.1-2.2-1.7-3.7-4.2-3.9-4.5-.2-.3-.9-1.2-.9-2.2s.6-1.5.8-1.7c.3-.2.6-.3.8-.3.2 0 .4 0 .6.1.2 0 .4.1.6.5.2.4.7 1.7.8 1.8.1.1.1.2 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.2.2-.1.4.1.2.6.9 1.2 1.5.8.8 1.5 1.1 1.8 1.2.2.1.4.1.5-.1.3-.3.6-.8.8-1.1.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.3.6.4.1.1 0 .6-.2.8z"/></svg>
+                Share on WhatsApp
+            </button>
+        </div>
+        <div id="link-container">
+            <p>Link copy karein (agar share na ho):</p>
+            <input type="text" id="generated-link" readonly>
+            <button class="button copy-button" onclick="copyLink()">Link Copy Karein</button>
+        </div>
+    </div>
+
+    <!-- Naya Ad Banner Section -->
+    <div id="ad-banner">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '1567fcfe5b113a48bb94cb79a4389274',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/1567fcfe5b113a48bb94cb79a4389274/invoke.js"></script>
+    </div>
+
+    <script>
+        // --- Tamam JavaScript pehle jaisa hi hai ---
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            if (senderName) {
+                const decodedName = decodeURIComponent(senderName);
+                document.getElementById('greeting').innerHTML = `Have A Nice Day <span id="sender-name">From ${decodedName}</span>`;
+            }
+            const image = document.getElementById('morning-gif');
+            if (image.complete) initializeEffects(); else image.addEventListener('load', initializeEffects);
+        };
+        
+        function copyLink() { /* ... */ }
+        async function generateAndShare() { /* ... */ }
+        function initializeEffects() { /* ... */ }
+
+        // Copy-paste complete JS functions from previous correct version
+        function copyLink() {
+            const linkInput = document.getElementById('generated-link');
+            linkInput.select(); navigator.clipboard.writeText(linkInput.value).then(() => alert("Link copy ho gaya hai!"));
+        }
+
+        async function generateAndShare() {
+            const nameInput = document.getElementById('name-input');
+            const newName = nameInput.value.trim();
+            if (newName === "") { alert("Barae meharbani, pehle apna naam darj karein!"); return; }
+
+            const encodedName = encodeURIComponent(newName);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const newLink = `${baseUrl}?name=${encodedName}`;
+
+            const shareData = {
+                title: 'Aapke liye ek Paigham!',
+                text: `✨ Maine aapke liye ek "Have a Nice Day" wish bheji hai ✨\n`,
+                url: newLink
+            };
+
+            if (navigator.share) {
+                try { await navigator.share(shareData); } catch (error) { console.log('User cancelled sharing.'); }
+            } else {
+                document.getElementById('generated-link').value = newLink;
+                document.getElementById('link-container').style.display = 'block';
+                alert("Mobile par yeh button direct share karega! Abhi ke liye, link neeche se copy kar lein.");
+            }
+        }
+
+        function initializeEffects() {
+            const canvas = document.getElementById('effects-canvas'), ctx = canvas.getContext('2d'), imgElement = document.getElementById('morning-gif');
+            if (!canvas || !ctx || !imgElement) return;
+
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let petals = [], burstFromLeft = true;
+            const effectColors = ['#FFC0CB', '#FF69B4', '#FFD700', '#FFA07A', '#F08080'];
+            
+            class Petal {
+                constructor(x, y) {
+                    this.x = x; this.y = y; this.color = effectColors[Math.floor(Math.random() * effectColors.length)];
+                    this.alpha = 1; this.size = Math.random() * 5 + 5;
+                    this.speed = Math.random() * 2 + 1; this.angle = Math.random() * Math.PI * 2;
+                    this.vx = Math.cos(this.angle) * this.speed; this.vy = Math.sin(this.angle) * this.speed;
+                    this.gravity = 0.02; this.wind = Math.random() * 0.4 - 0.2;
+                    this.rotation = Math.random() * Math.PI * 2; this.rotationSpeed = Math.random() * 0.1 - 0.05;
+                }
+                update() {
+                    this.vy += this.gravity; this.vx += this.wind; this.x += this.vx; this.y += this.vy;
+                    this.rotation += this.rotationSpeed; this.alpha -= 0.008; return this.alpha > 0;
+                }
+                draw() {
+                    ctx.save(); ctx.globalAlpha = this.alpha; ctx.fillStyle = this.color; ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation); ctx.beginPath(); ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(this.size, this.size, 0, this.size * 2);
+                    ctx.quadraticCurveTo(-this.size, this.size, 0, 0);
+                    ctx.fill(); ctx.restore();
+                }
+            }
+            
+            function createPetalBurst() {
+                let imgRect = imgElement.getBoundingClientRect();
+                const vCenter = imgRect.top + imgRect.height / 2;
+                let startX = burstFromLeft ? imgRect.left : imgRect.right;
+                for (let i = 0; i < 35; i++) petals.push(new Petal(startX, vCenter));
+                burstFromLeft = !burstFromLeft;
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    if (petals[i].update()) petals[i].draw(); else petals.splice(i, 1);
+                }
+                requestAnimationFrame(animate);
+            }
+            
+            setInterval(createPetalBurst, 2500);
+            animate();
+            window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        }
+    </script>
+</body>
+</html>```
